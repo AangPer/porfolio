@@ -30,5 +30,11 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Publishing
 
-Shared links need the public address of the site. Vercel provides it; anywhere
-else, set `SITE_URL` (for example `https://example.com`) when building.
+The site is live at <https://aangper.github.io/porfolio/>, on GitHub Pages.
+
+```bash
+npm run deploy
+```
+
+It runs the tests, builds the site as plain files and replaces the `gh-pages`
+branch with them. The changes show up a minute or two later.
