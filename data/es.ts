@@ -42,8 +42,8 @@ export const es: Record<string, string> = {
   Independent: 'Independiente',
   'Designed and developed Typgestures, an Android keyboard in Kotlin with gesture typing, iterating on the design in Claude Design.':
     'Diseñé y desarrollé Typgestures, un teclado para Android en Kotlin con escritura por gestos, iterando el diseño en Claude Design.',
-  'Finished and published this portfolio with Claude Code: a Three.js vortex, two languages and automated tests.':
-    'Terminé y publiqué este portafolio con Claude Code: vortex en Three.js, dos idiomas y pruebas automáticas.',
+  'Designed 16 animated watch faces in Claude Design, with color themes and digits made of numbers, mesh, ferrofluid or knitted yarn.':
+    'Diseñé 16 carátulas animadas para reloj en Claude Design, con temas de color y horas formadas con números, malla, ferrofluido o tejido de suéter.',
   'May 2025 – Present': 'Mayo de 2025 – Actualidad',
   'January 2018 – April 2025': 'Enero de 2018 – Abril de 2025',
   'Redesigned the corporate website in Next.js, with faster load times through dynamic component loading and better on-page SEO.':

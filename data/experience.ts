@@ -6,7 +6,7 @@ export const jobs = [
     place: 'Independent',
     highlights: [
       'Designed and developed Typgestures, an Android keyboard in Kotlin with gesture typing, iterating on the design in Claude Design.',
-      'Finished and published this portfolio with Claude Code: a Three.js vortex, two languages and automated tests.'
+      'Designed 16 animated watch faces in Claude Design, with color themes and digits made of numbers, mesh, ferrofluid or knitted yarn.'
     ]
   },
   {
