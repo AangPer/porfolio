@@ -3,7 +3,7 @@ export interface StageLayer {
   src: string
   /** Set when src is a video */
   poster?: string
-  frame: 'screen' | 'phone' | 'cutout'
+  frame: 'screen' | 'phone' | 'watch' | 'cutout'
   /** Place and width inside the stage */
   className: string
   /** Pixels towards the viewer */
@@ -31,6 +31,10 @@ export type Media = { span?: Span; caption?: string } & (
     }
   | { type: 'vimeo'; id: string; hash?: string; title: string; ratio: string }
   | { type: 'phones'; items: { src: string; alt: string }[] }
+  | {
+      type: 'watches'
+      items: { src: string; poster: string; name: string; text: string }[]
+    }
 )
 
 export interface Project {
@@ -219,6 +223,90 @@ export const projects: Project[] = [
         title: 'Urgegas voice assistant section',
         ratio: '426 / 204',
         caption: 'Voice assistant section'
+      }
+    ]
+  },
+  {
+    slug: 'watch-faces',
+    name: 'Watch Faces',
+    kind: 'Interactive concept',
+    summary:
+      'Collection of 16 animated watch faces, each one with its own way of drawing the time.',
+    details: [
+      'Designed and prototyped in Claude Design, with the seconds driving the animation.',
+      'Date, rain, battery and heart rate around the edge, and more than 20 color themes.'
+    ],
+    accent: '#FFD84A',
+    stage: [
+      {
+        ...video('watch-hand'),
+        frame: 'watch',
+        className: 'top-0 left-0 w-[45%]',
+        depth: 0
+      },
+      {
+        ...video('watch-sweater'),
+        frame: 'watch',
+        className: 'top-[4%] right-0 w-[43%]',
+        depth: 60
+      },
+      {
+        ...video('watch-ferrofluid'),
+        frame: 'watch',
+        className: 'bottom-0 left-[27%] w-[44%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'watches',
+        items: [
+          {
+            ...video('watch-numbers'),
+            name: 'Numbers',
+            text: 'The current second lights up along the digits'
+          },
+          {
+            ...video('watch-ferrofluid'),
+            name: 'Ferrofluid',
+            text: 'The second hand is a magnet that pulls spikes out of the liquid'
+          },
+          {
+            ...video('watch-aura'),
+            name: 'Aura',
+            text: 'The light turns with the seconds and blurs the far side'
+          },
+          {
+            ...video('watch-zen'),
+            name: 'Zen garden',
+            text: 'Stones rest on the sand and leave grooves around them'
+          },
+          {
+            ...video('watch-sweater'),
+            name: 'Sweater',
+            text: 'The time is knitted, and a pet peeks over the collar'
+          },
+          {
+            ...video('watch-letterflock'),
+            name: 'Letterflock',
+            text: 'Letters fly in to spell the time'
+          },
+          {
+            ...video('watch-stars'),
+            name: 'Stars',
+            text: 'Stars appear where the digits cross a sliding grid'
+          },
+          {
+            ...video('watch-blots'),
+            name: 'Blots',
+            text: 'Blots merge and split around the time'
+          },
+          {
+            ...video('watch-hand'),
+            name: 'Giant hand',
+            text: 'A huge hand goes around while the time stays upright'
+          }
+        ]
       }
     ]
   },

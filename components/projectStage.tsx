@@ -15,6 +15,8 @@ const frames: Record<StageLayer['frame'], string> = {
     'overflow-hidden rounded-md bg-neutral-900 shadow-2xl shadow-black/60 ring-1 ring-white/15 lg:rounded-xl',
   phone:
     'overflow-hidden rounded-[11%/5%] border-2 border-neutral-950 bg-neutral-950 shadow-2xl shadow-black/60 ring-1 ring-white/30 lg:border-4',
+  watch:
+    'overflow-hidden rounded-full bg-neutral-950 shadow-2xl shadow-black/60 ring-2 ring-white/25',
   cutout: ''
 }
 

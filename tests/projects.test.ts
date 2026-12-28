@@ -29,6 +29,8 @@ test('every project has its own address and files that exist', () => {
       ...media.flatMap((m) => {
         if (m.type === 'image') return [m.src]
         if (m.type === 'video') return [m.src, m.poster]
+        if (m.type === 'watches')
+          return m.items.flatMap(({ src, poster }) => [src, poster])
         return m.type === 'phones' ? m.items.map(({ src }) => src) : []
       })
     ]

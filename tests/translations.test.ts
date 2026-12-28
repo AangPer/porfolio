@@ -24,9 +24,11 @@ function visibleTexts() {
     ...project.details,
     ...project.media.flatMap((item) => [
       item.caption,
-      ...(item.type === 'phones'
-        ? item.items.map(({ alt }) => alt)
-        : [item.type === 'image' ? item.alt : item.title])
+      ...(item.type === 'watches'
+        ? item.items.flatMap(({ name, text }) => [name, text])
+        : item.type === 'phones'
+          ? item.items.map(({ alt }) => alt)
+          : [item.type === 'image' ? item.alt : item.title])
     ])
   ])
   const fromExperience = [

@@ -147,6 +147,42 @@ export const es: Record<string, string> = {
   'Voice assistant section': 'Sección de asistentes de voz',
   'Urgegas voice assistant section': 'Sección de asistentes de voz de Urgegas',
 
+  // Watch Faces
+  'Interactive concept': 'Concepto interactivo',
+  'Collection of 16 animated watch faces, each one with its own way of drawing the time.':
+    'Colección de 16 carátulas animadas para reloj, cada una con su propia forma de dibujar la hora.',
+  'Designed and prototyped in Claude Design, with the seconds driving the animation.':
+    'Diseño y prototipos en Claude Design, con los segundos como motor de la animación.',
+  'Date, rain, battery and heart rate around the edge, and more than 20 color themes.':
+    'Fecha, lluvia, batería y pulso alrededor del borde, y más de 20 temas de color.',
+  Numbers: 'Números',
+  'The current second lights up along the digits':
+    'El segundo actual se enciende sobre las cifras',
+  Ferrofluid: 'Ferrofluido',
+  'The second hand is a magnet that pulls spikes out of the liquid':
+    'El segundero es un imán que le saca picos al líquido',
+  Aura: 'Aura',
+  'The light turns with the seconds and blurs the far side':
+    'La luz gira con los segundos y desenfoca el lado opuesto',
+  'Zen garden': 'Jardín zen',
+  'Stones rest on the sand and leave grooves around them':
+    'Las piedras descansan en la arena y dejan surcos',
+  Sweater: 'Suéter',
+  'The time is knitted, and a pet peeks over the collar':
+    'La hora va tejida y un animalito se asoma por el cuello',
+  Letterflock: 'Letterflock',
+  'Letters fly in to spell the time':
+    'Las letras vuelan hasta escribir la hora',
+  Stars: 'Estrellas',
+  'Stars appear where the digits cross a sliding grid':
+    'Nacen estrellas donde las cifras cruzan una cuadrícula',
+  Blots: 'Manchas',
+  'Blots merge and split around the time':
+    'Las manchas se unen y se parten alrededor de la hora',
+  'Giant hand': 'Manecilla',
+  'A huge hand goes around while the time stays upright':
+    'Una manecilla gigante da la vuelta y la hora sigue derecha',
+
   // SprayCare
   'Product website & Kickstarter': 'Sitio de producto y Kickstarter',
   'Website and Kickstarter campaign for the first wristband atomizer.':

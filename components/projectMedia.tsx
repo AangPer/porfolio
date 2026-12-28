@@ -74,6 +74,32 @@ function Content({ item }: { item: Media }) {
           ))}
         </ul>
       )
+    case 'watches':
+      return (
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 p-4 md:grid-cols-3 md:gap-x-10 md:gap-y-12 md:p-10">
+          {item.items.map(({ src, poster, name, text }) => (
+            <li
+              key={src}
+              className="max-md:last:odd:col-span-2 max-md:last:odd:mx-auto max-md:last:odd:w-1/2"
+            >
+              {/* The button sits in the corner, outside the round face */}
+              <div className="relative [&>button]:right-0 [&>button]:bottom-0">
+                <LoopVideo
+                  src={src}
+                  poster={poster}
+                  title={t(name)}
+                  pausable
+                  className="aspect-square rounded-full bg-neutral-950 ring-2 ring-white/20"
+                />
+              </div>
+              <h2 className="mt-3 text-xl font-bold md:text-2xl">{t(name)}</h2>
+              <p className="text-base text-pretty text-neutral-400 md:text-lg">
+                {t(text)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )
   }
 }
 
