@@ -27,7 +27,7 @@ export default function LanguageSwitch({
   const { asPath, pathname } = useRouter()
   // The error page has no version of its own in each language. The server never
   // sees the hash, so it stays out of the link.
-  const page = pathname === '/404' ? '/' : asPath.split('#')[0]
+  const page = pathname === '/_error' ? '/' : asPath.split('#')[0]
   const locale = useLocale()
   const t = useT()
 
