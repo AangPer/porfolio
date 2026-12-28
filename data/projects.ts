@@ -1,0 +1,677 @@
+/** One piece of the layered cover. Sizes are relative to the stage. */
+export interface StageLayer {
+  src: string
+  /** Set when src is a video */
+  poster?: string
+  frame: 'screen' | 'phone' | 'cutout'
+  /** Place and width inside the stage */
+  className: string
+  /** Pixels towards the viewer */
+  depth: number
+}
+
+type Span = 'full' | 'wide' | 'half' | 'narrow'
+
+export type Media = { span?: Span; caption?: string } & (
+  | {
+      type: 'image'
+      src: string
+      alt: string
+      /** Crop, as an aspect-ratio class; the image shows whole without it */
+      crop?: string
+      width: number
+      height: number
+    }
+  | {
+      type: 'video'
+      src: string
+      poster: string
+      title: string
+      ratio: string
+    }
+  | { type: 'vimeo'; id: string; hash?: string; title: string; ratio: string }
+  | { type: 'phones'; items: { src: string; alt: string }[] }
+)
+
+export interface Project {
+  slug: string
+  name: string
+  kind: string
+  summary: string
+  details: string[]
+  /** Public website */
+  url?: string
+  /** Brand colour, used for the text, planet and vortex on dark */
+  accent: string
+  stage: StageLayer[]
+  media: Media[]
+}
+
+const image = (name: string) => `/images/projects/${name}.webp`
+
+const video = (name: string, ext = 'mp4') => ({
+  src: `/videos/${name}.${ext}`,
+  poster: `/videos/${name}.webp`
+})
+
+export const projects: Project[] = [
+  {
+    slug: 'besta',
+    name: 'Besta',
+    kind: 'Corporate website',
+    summary:
+      'Redesign of the corporate website, with an animated brand mascot.',
+    details: [
+      'Rebuilt in Next.js with dynamic component loading for faster load times, and improved on-page SEO.',
+      'Custom icons, mascot variants and transparent VP9 video made in After Effects and Rive.'
+    ],
+    accent: '#A259FF',
+    stage: [
+      {
+        src: image('besta-cover'),
+        frame: 'screen',
+        className: 'top-[2%] left-0 w-[88%]',
+        depth: 0
+      },
+      {
+        src: image('besta-benefits'),
+        frame: 'screen',
+        className: 'bottom-0 left-[8%] w-[42%]',
+        depth: 60
+      },
+      {
+        src: image('besta-faq'),
+        frame: 'screen',
+        className: 'right-0 bottom-[4%] w-[54%]',
+        depth: 110
+      }
+    ],
+    media: [
+      {
+        type: 'vimeo',
+        id: '1206376873',
+        title: 'Besta home page',
+        ratio: '426 / 214',
+        caption: 'Home page'
+      },
+      {
+        type: 'vimeo',
+        id: '1206379400',
+        title: 'Besta careers page',
+        ratio: '426 / 220',
+        caption: 'Careers page'
+      },
+      {
+        type: 'image',
+        src: image('besta-benefits'),
+        alt: 'Besta page with the benefits of renting a car and the mascot at the wheel',
+        width: 1600,
+        height: 900,
+        caption: 'Benefits'
+      },
+      {
+        type: 'image',
+        src: image('besta-faq'),
+        alt: 'Besta FAQ page with the mascot inviting visitors to chat',
+        width: 1600,
+        height: 900,
+        span: 'half',
+        caption: 'FAQ'
+      },
+      {
+        type: 'image',
+        src: image('besta-chat'),
+        alt: 'Chat window with Besty, the assistant',
+        width: 1600,
+        height: 900,
+        span: 'half',
+        caption: 'Chat with Besty'
+      }
+    ]
+  },
+  {
+    slug: 'urgegas',
+    name: 'Urgegas',
+    kind: 'IoT platform',
+    summary:
+      'Website, app and 3D ads for a smart meter that tells you how much gas is left in your tank.',
+    details: [
+      '3D product videos for the website and ads, from the ultrasonic reading to the installation.',
+      'Animated onboarding and troubleshooting guides that help users set up and fix their devices on their own.',
+      'Serial number recognition through the phone’s camera to pair devices automatically.'
+    ],
+    url: 'https://www.urgegas.com/es',
+    accent: '#FF5A4A',
+    stage: [
+      {
+        ...video('urgegas-tank'),
+        frame: 'screen',
+        className: 'top-[2%] left-0 w-[88%]',
+        depth: 0
+      },
+      {
+        src: image('urgegas-map'),
+        frame: 'screen',
+        className: 'bottom-0 left-[6%] w-[46%]',
+        depth: 60
+      },
+      {
+        src: image('urgegas-order'),
+        frame: 'cutout',
+        className: 'right-0 bottom-0 w-[42%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'video',
+        ...video('urgegas-ad'),
+        title: 'Fragments of the Urgegas 3D ad',
+        ratio: '16 / 9',
+        caption: 'Fragments of the 3D ad'
+      },
+      {
+        type: 'video',
+        ...video('urgegas-ultrasonic'),
+        title: 'Ultrasonic waves measuring the gas inside a tank',
+        ratio: '16 / 9',
+        span: 'half',
+        caption: 'How the ultrasonic meter reads the tank'
+      },
+      {
+        type: 'video',
+        ...video('urgegas-install'),
+        title: 'A hand placing the meter under a gas tank',
+        ratio: '16 / 9',
+        span: 'half',
+        caption: 'Installation guide'
+      },
+      {
+        type: 'image',
+        src: image('urgegas-web'),
+        alt: 'Urgegas page for gas companies, with a 3D city and map',
+        width: 1263,
+        height: 800,
+        caption: 'Page for gas companies'
+      },
+      {
+        type: 'image',
+        src: image('urgegas-map'),
+        alt: 'Urgegas platform: 3D map with clients, trucks, plants and alerts',
+        width: 1440,
+        height: 836,
+        span: 'wide',
+        crop: 'md:aspect-auto md:h-full',
+        caption: 'Operations map with live alerts'
+      },
+      {
+        type: 'image',
+        src: image('urgegas-phone'),
+        alt: 'Urgegas app showing a tank at 74%',
+        width: 760,
+        height: 959,
+        span: 'narrow',
+        caption: 'App'
+      },
+      {
+        type: 'vimeo',
+        id: '1206380379',
+        title: 'Urgegas voice assistant section',
+        ratio: '426 / 204',
+        caption: 'Voice assistant section'
+      }
+    ]
+  },
+  {
+    slug: 'spraycare',
+    name: 'SprayCare',
+    kind: 'Product website & Kickstarter',
+    summary:
+      'Website and Kickstarter campaign for the first wristband atomizer.',
+    details: [
+      'Designed and developed the website and the Kickstarter page, which raised $58,639 from 798 backers, nearly 10 times its $6,000 goal.',
+      'Integrated Stripe and PayPal for a secure checkout.'
+    ],
+    url: 'https://spray.care/',
+    accent: '#4C95FF',
+    stage: [
+      {
+        src: image('spraycare-web'),
+        frame: 'screen',
+        className: 'top-[2%] left-0 w-[86%]',
+        depth: 0
+      },
+      {
+        ...video('spraycare-uses'),
+        frame: 'screen',
+        className: 'bottom-0 left-[8%] w-[32%]',
+        depth: 60
+      },
+      {
+        src: image('spraycare-mobile'),
+        frame: 'phone',
+        className: 'right-[2%] bottom-0 w-[27%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'video',
+        ...video('spraycare-product'),
+        title:
+          'SprayCare band in use on hands, a car door and a steering wheel',
+        ratio: '16 / 9',
+        caption: 'Product video on the home page'
+      },
+      {
+        type: 'image',
+        src: image('spraycare-parts'),
+        alt: 'SprayCare band parts: power button, refill port, USB port, atomizer, LED indicator and liquid container',
+        width: 960,
+        height: 994,
+        span: 'half',
+        crop: 'aspect-square',
+        caption: 'Product parts'
+      },
+      {
+        type: 'video',
+        ...video('spraycare-adapter'),
+        title: 'SprayCare adapter for smartwatch straps and bags',
+        ratio: '1 / 1',
+        span: 'half',
+        caption: 'Adapter for straps and bags'
+      },
+      {
+        type: 'image',
+        src: image('spraycare-use'),
+        alt: 'Person spraying their hand with the SprayCare band',
+        width: 1400,
+        height: 788
+      }
+    ]
+  },
+  {
+    slug: 'mayan-cash',
+    name: 'Mayan Cash',
+    kind: 'Fintech app & landing page',
+    summary: 'App to send money and cryptocurrencies.',
+    details: [
+      'Built under the Stellar Community Fund program.',
+      'Landing page optimized for SEO, with Lottie animations and a Blender video exported in multiple formats for faster loading.',
+      'English and Spanish versions with automatic language detection.'
+    ],
+    accent: '#0FD69B',
+    stage: [
+      {
+        src: image('mayan-cash-cover'),
+        frame: 'screen',
+        className: 'top-[4%] left-0 w-[86%]',
+        depth: 0
+      },
+      {
+        src: image('mayan-cash-app-4'),
+        frame: 'phone',
+        className: 'right-[25%] bottom-[2%] w-[24%]',
+        depth: 60
+      },
+      {
+        src: image('mayan-cash-app-1'),
+        frame: 'phone',
+        className: 'right-0 bottom-0 w-[27%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'vimeo',
+        id: '703146955',
+        hash: 'c03a36dd1f',
+        title: 'Mayan Cash landing page',
+        ratio: '426 / 202',
+        caption: 'Landing page'
+      },
+      {
+        type: 'phones',
+        items: [
+          { src: image('mayan-cash-app-1'), alt: 'Welcome screen' },
+          { src: image('mayan-cash-app-2'), alt: 'Sign up: name' },
+          { src: image('mayan-cash-app-3'), alt: 'Recovery phrase' },
+          { src: image('mayan-cash-app-4'), alt: 'QR code to receive money' }
+        ],
+        caption: 'App: from sign up to receiving money'
+      },
+      {
+        type: 'image',
+        src: image('mayan-cash-web'),
+        alt: 'Mayan Cash landing page, first sections',
+        width: 816,
+        height: 1389,
+        span: 'half',
+        crop: 'aspect-4/5'
+      },
+      {
+        type: 'image',
+        src: image('mayan-cash-web-2'),
+        alt: 'Mayan Cash landing page, security and early access',
+        width: 816,
+        height: 1125,
+        span: 'half',
+        crop: 'aspect-4/5'
+      }
+    ]
+  },
+  {
+    slug: 'factura-ya',
+    name: 'Factura ya!',
+    kind: 'Invoicing app & landing page',
+    summary: 'App to issue Mexican electronic invoices (CFDI) from your phone.',
+    details: [
+      'Landing page with the features, how it works and prices.',
+      'App screens to create invoices, manage clients and track the monthly billing goal.'
+    ],
+    accent: '#FF8A4C',
+    stage: [
+      {
+        src: image('factura-ya-web'),
+        frame: 'screen',
+        className: 'top-[4%] left-0 w-[92%]',
+        depth: 0
+      },
+      {
+        src: image('factura-ya-app-2'),
+        frame: 'phone',
+        className: 'right-[26%] bottom-[2%] w-[24%]',
+        depth: 60
+      },
+      {
+        src: image('factura-ya-app-3'),
+        frame: 'phone',
+        className: 'right-0 bottom-0 w-[27%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'image',
+        src: image('factura-ya-web'),
+        alt: 'Factura ya! landing page',
+        width: 1600,
+        height: 821,
+        caption: 'Landing page'
+      },
+      {
+        type: 'phones',
+        items: [
+          { src: image('factura-ya-app-1'), alt: 'Welcome screen' },
+          { src: image('factura-ya-app-2'), alt: 'Recent invoices' },
+          { src: image('factura-ya-app-3'), alt: 'Balance and latest invoices' }
+        ],
+        caption: 'App: welcome, invoices and balance'
+      },
+      {
+        type: 'image',
+        src: image('factura-ya-features'),
+        alt: 'Features of Factura ya!',
+        width: 1200,
+        height: 1089,
+        span: 'half',
+        crop: 'aspect-3/2',
+        caption: 'Features'
+      },
+      {
+        type: 'image',
+        src: image('factura-ya-prices'),
+        alt: 'App download section with the prices of the invoicing credits',
+        width: 1200,
+        height: 802,
+        span: 'half',
+        crop: 'aspect-3/2',
+        caption: 'Download and prices'
+      }
+    ]
+  },
+  {
+    slug: 'cuidamed',
+    name: 'CuidaMED',
+    kind: 'Health platform',
+    summary:
+      'Platform and bracelet that give doctors and first responders key medical information in an emergency.',
+    details: [
+      'Website and store for the bracelet, plus the medical profile where users record their health data and emergency contacts.'
+    ],
+    accent: '#7477FF',
+    stage: [
+      {
+        src: image('cuidamed-web'),
+        frame: 'screen',
+        className: 'top-[8%] left-0 w-[92%]',
+        depth: 0
+      },
+      {
+        src: image('cuidamed-dashboard'),
+        frame: 'screen',
+        className: 'bottom-[2%] left-[4%] w-[56%]',
+        depth: 60
+      },
+      {
+        src: image('cuidamed-how'),
+        frame: 'screen',
+        className: 'right-0 bottom-0 w-[34%]',
+        depth: 110
+      }
+    ],
+    media: [
+      {
+        type: 'image',
+        src: image('cuidamed-web'),
+        alt: 'CuidaMED home page',
+        width: 1440,
+        height: 743,
+        caption: 'Home page'
+      },
+      {
+        type: 'image',
+        src: image('cuidamed-dashboard'),
+        alt: 'CuidaMED medical data panel: weight, blood type, allergies and height',
+        width: 1600,
+        height: 800,
+        caption: 'Medical data panel'
+      },
+      {
+        type: 'image',
+        src: image('cuidamed-how'),
+        alt: 'How CuidaMED works',
+        width: 835,
+        height: 1120,
+        span: 'half',
+        crop: 'aspect-3/4',
+        caption: 'How it works'
+      },
+      {
+        type: 'image',
+        src: image('cuidamed-benefits'),
+        alt: 'Benefits of the CuidaMED bracelet',
+        width: 835,
+        height: 1515,
+        span: 'half',
+        crop: 'aspect-3/4',
+        caption: 'Benefits'
+      },
+      {
+        type: 'image',
+        src: image('cuidamed-profile'),
+        alt: 'Medical profile screens: general data, conditions and contacts',
+        width: 1920,
+        height: 1240,
+        caption: 'Medical profile'
+      }
+    ]
+  },
+  {
+    slug: 'novum',
+    name: 'Novum',
+    kind: 'Finance platform',
+    summary:
+      'Platform that helps small businesses understand their cash flow from day one.',
+    details: [
+      'Landing page that explains the problem and the product.',
+      'Panel for desktop and mobile to record future income, with payment method, status and dates.'
+    ],
+    accent: '#00D238',
+    stage: [
+      {
+        src: image('novum-web'),
+        frame: 'screen',
+        className: 'top-[4%] left-0 w-[92%]',
+        depth: 0
+      },
+      {
+        src: image('novum-dashboard'),
+        frame: 'screen',
+        className: 'bottom-[2%] left-[6%] w-[58%]',
+        depth: 60
+      },
+      {
+        src: image('novum-app'),
+        frame: 'phone',
+        className: 'right-0 bottom-0 w-[27%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'image',
+        src: image('novum-web'),
+        alt: 'Novum landing page',
+        width: 1600,
+        height: 808,
+        caption: 'Landing page'
+      },
+      {
+        type: 'image',
+        src: image('novum-mockup'),
+        alt: 'Novum on a phone, with the list of future income',
+        width: 1920,
+        height: 952,
+        caption: 'Mobile version'
+      },
+      {
+        type: 'image',
+        src: image('novum-dashboard'),
+        alt: 'Novum panel with the table of future income',
+        width: 1600,
+        height: 938,
+        caption: 'Future income panel'
+      },
+      {
+        type: 'image',
+        src: image('novum-about'),
+        alt: 'Novum landing page section about the product',
+        width: 1600,
+        height: 739,
+        caption: 'Product section'
+      }
+    ]
+  },
+  {
+    slug: 'nodeschool-tabasco',
+    name: 'NodeSchool Tabasco',
+    kind: 'Community website',
+    summary: 'Landing page for the NodeSchool Tabasco community.',
+    details: ['Upcoming and past events, mentors, organizers and contact.'],
+    accent: '#FFF200',
+    stage: [
+      {
+        src: image('nodeschool-web'),
+        frame: 'screen',
+        className: 'top-[6%] left-0 w-[86%]',
+        depth: 0
+      },
+      {
+        src: image('nodeschool-contact'),
+        frame: 'screen',
+        className: 'bottom-[4%] left-[6%] w-[48%]',
+        depth: 60
+      },
+      {
+        src: image('nodeschool-event'),
+        frame: 'screen',
+        className: 'right-0 bottom-0 w-[36%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'image',
+        src: image('nodeschool-web'),
+        alt: 'NodeSchool Tabasco home page',
+        width: 1069,
+        height: 632,
+        caption: 'Home page'
+      },
+      {
+        type: 'image',
+        src: image('nodeschool'),
+        alt: 'All the sections of the NodeSchool Tabasco landing page',
+        width: 1920,
+        height: 1668,
+        caption: 'All sections'
+      }
+    ]
+  },
+  {
+    slug: 'green-scrapp',
+    name: 'Green Scrapp',
+    kind: 'Marketplace app',
+    summary: 'App for recycling and selling mobile device and computer parts.',
+    details: [
+      'Landing page and mobile app: sign in, parts catalog, inventory and product detail.'
+    ],
+    accent: '#2BD42B',
+    stage: [
+      {
+        src: image('green-scrapp-web'),
+        frame: 'screen',
+        className: 'top-[8%] left-0 w-[92%]',
+        depth: 0
+      },
+      {
+        src: image('green-scrapp-app-2'),
+        frame: 'phone',
+        className: 'right-[27%] bottom-[2%] w-[23%]',
+        depth: 60
+      },
+      {
+        src: image('green-scrapp-app-4'),
+        frame: 'phone',
+        className: 'right-[1%] bottom-0 w-[26%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'image',
+        src: image('green-scrapp-web'),
+        alt: 'Green Scrapp landing page',
+        width: 1440,
+        height: 743,
+        caption: 'Landing page'
+      },
+      {
+        type: 'phones',
+        items: [
+          { src: image('green-scrapp-app-1'), alt: 'Sign in' },
+          { src: image('green-scrapp-app-2'), alt: 'Parts catalog' },
+          { src: image('green-scrapp-app-3'), alt: 'Repair shop panel' },
+          { src: image('green-scrapp-app-4'), alt: 'Product detail' }
+        ],
+        caption: 'App: sign in, catalog, shop panel and product'
+      }
+    ]
+  }
+]
+
+export function nextProject(slug: string) {
+  const index = projects.findIndex((project) => project.slug === slug)
+  return projects[(index + 1) % projects.length]
+}

@@ -1,0 +1,104 @@
+import Image from 'next/image'
+import { motion } from 'framer-motion'
+import type { Media } from '@/data/projects'
+import { useT } from '@/lib/useT'
+import LoopVideo from './loopVideo'
+
+const spans = {
+  full: 'md:col-span-6',
+  wide: 'md:col-span-4',
+  half: 'md:col-span-3',
+  narrow: 'md:col-span-2'
+}
+
+function Content({ item }: { item: Media }) {
+  const t = useT()
+  switch (item.type) {
+    case 'image':
+      return (
+        <Image
+          src={item.src}
+          alt={t(item.alt)}
+          width={item.width}
+          height={item.height}
+          sizes={
+            item.span
+              ? '(min-width: 768px) 576px, 100vw'
+              : '(min-width: 1152px) 1120px, 100vw'
+          }
+          className={`w-full ${item.crop ? `object-cover object-top ${item.crop}` : 'h-auto'}`}
+        />
+      )
+    case 'video':
+      return (
+        <div style={{ aspectRatio: item.ratio }}>
+          <LoopVideo
+            src={item.src}
+            poster={item.poster}
+            title={t(item.title)}
+            pausable
+            className="h-full object-cover"
+          />
+        </div>
+      )
+    case 'vimeo':
+      return (
+        <iframe
+          src={`https://player.vimeo.com/video/${item.id}?${item.hash ? `h=${item.hash}&` : ''}autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0&dnt=1`}
+          title={t(item.title)}
+          loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture"
+          style={{ aspectRatio: item.ratio }}
+          className="block w-full"
+        />
+      )
+    case 'phones':
+      return (
+        <ul
+          tabIndex={0}
+          aria-label={item.caption && t(item.caption)}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto bg-(--project-accent)/15 p-5 md:justify-center md:gap-8 md:p-10"
+        >
+          {item.items.map(({ src, alt }) => (
+            <li key={src} className="w-[58%] shrink-0 snap-center md:w-[21%]">
+              <Image
+                src={src}
+                alt={t(alt)}
+                width={376}
+                height={814}
+                sizes="(min-width: 768px) 240px, 58vw"
+                className="h-auto w-full rounded-[11%/5%] border-4 border-neutral-950 bg-neutral-950 ring-1 ring-white/30"
+              />
+            </li>
+          ))}
+        </ul>
+      )
+  }
+}
+
+export default function ProjectMedia({ media }: { media: Media[] }) {
+  const t = useT()
+  return (
+    <div className="grid gap-x-5 gap-y-8 md:grid-cols-6">
+      {media.map((item, index) => (
+        <motion.figure
+          key={index}
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+          className={`flex min-w-0 flex-col ${spans[item.span ?? 'full']}`}
+        >
+          <div className="relative grow overflow-hidden rounded-xl bg-neutral-900">
+            <Content item={item} />
+          </div>
+          {item.caption && (
+            <figcaption className="mt-2 text-lg text-neutral-400">
+              {t(item.caption)}
+            </figcaption>
+          )}
+        </motion.figure>
+      ))}
+    </div>
+  )
+}
