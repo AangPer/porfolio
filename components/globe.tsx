@@ -1,75 +1,62 @@
-import React, { FC, ReactNode } from 'react'
-import Vortex from './svg/Vortex'
+import { useRef } from 'react'
+import dynamic from 'next/dynamic'
 import { useRive, Layout, Fit, Alignment } from '@rive-app/react-canvas'
+import type { GlobeTheme } from './globeThemes'
 
-interface GlobeProps {
-  position?: string
-  scale?: string
-  background?: string
-  circleBackground?: string
-  circleShadow?: string
-  circleBorder?: string
-  vortexColor?: string
-  logoColor?: string
-  circleContent?: ReactNode
-}
+// Three.js loads on its own, so it never delays the page content
+const VortexScene = dynamic(() => import('./vortexScene'), { ssr: false })
 
-const Globe: FC<GlobeProps> = ({
-  position,
-  scale,
-  background,
-  circleBackground,
-  circleShadow,
-  circleBorder,
-  vortexColor,
-  logoColor,
-  circleContent
-}) => {
-  const { rive, RiveComponent } = useRive({
-    src: 'angper.riv',
-    stateMachines: 'State Machine 1',
+const Globe = ({ theme }: { theme: GlobeTheme }) => {
+  const {
+    position,
+    scale,
+    circleBackground,
+    circleShadow,
+    circleBorder,
+    circleContent
+  } = theme
+  const planetRef = useRef<HTMLDivElement>(null)
+  const { RiveComponent } = useRive({
+    src: '/angper.riv',
+    stateMachine: 'State Machine 1',
     autoplay: true,
     layout: new Layout({
-      fit: Fit.Contain, // Change to: rive.Fit.Contain, or Cover
+      fit: Fit.Contain,
       alignment: Alignment.Center
     })
   })
 
   return (
-    <div
-      className={`flex h-full w-full ${background} fixed left-0 top-0 -z-10 overflow-hidden`}
-    >
-      <div className="fixed flex h-full w-full px-4">
-        <div className="relative mx-auto flex h-full w-full max-w-7xl items-center justify-center">
+    <div className="fixed top-0 left-0 -z-10 h-full w-full overflow-hidden bg-black">
+      <div className="absolute inset-0 px-4">
+        <div className="@container relative mx-auto flex h-full w-full max-w-7xl items-center">
+          {/* Grows to cover the screen on light pages, even where the planet is hidden */}
           <div
-            className={`absolute flex items-center justify-center ${position} ${circleBorder} h-[468px] w-[468px] rounded-full transition-all duration-1000`}
+            className={`absolute left-0 flex items-center justify-center ${position} ${scale === 'scale-100' ? '' : 'opacity-100!'} size-planet transition-[translate,scale] duration-1000 ease-in-out motion-reduce:duration-0`}
           >
             <div
-              className={`absolute flex h-96 w-96 rounded-full bg-white transition-all duration-1000 ${scale}`}
+              className={`size-[82%] rounded-full bg-white transition-[scale] duration-1000 ease-in-out motion-reduce:duration-0 ${scale}`}
             ></div>
-            <Vortex
-              className={`animate-spin-slow ${vortexColor} transition-all`}
-            />
           </div>
           <div
-            style={{
-              boxShadow: circleShadow
-            }}
-            className={`absolute flex items-center justify-center ${position} ${circleBorder} ${circleBackground} h-[468px] w-[468px] rounded-full transition-all duration-1000`}
+            ref={planetRef}
+            style={{ boxShadow: circleShadow }}
+            className={`absolute left-0 flex items-center justify-center ${position} ${circleBorder} ${circleBackground} size-planet rounded-full transition-[translate,scale,opacity,background-color,border-color,box-shadow] duration-1000 ease-in-out motion-reduce:duration-0`}
           >
             <div
-              className={`absolute transition-all duration-500 top-0 left-0 h-full w-full ${!circleContent ? 'opacity-0' : 'opacity-100'}`}
+              className={`absolute top-0 left-0 h-full w-full transition-opacity duration-500 ${circleContent ? 'opacity-100' : 'opacity-0'}`}
             >
               {circleContent}
             </div>
             <div
-              className={`h-full transition-all duration-500 w-full ${circleContent ? 'opacity-0' : 'opacity-100'}`}
+              className={`h-full w-full transition-opacity duration-500 ${circleContent ? 'opacity-0' : 'opacity-100'}`}
             >
               <RiveComponent />
             </div>
           </div>
         </div>
       </div>
+      <VortexScene theme={theme} planetRef={planetRef} />
     </div>
   )
 }
