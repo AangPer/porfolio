@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import dynamic from 'next/dynamic'
 import { useRive, Layout, Fit, Alignment } from '@rive-app/react-canvas'
+import { asset } from '@/lib/asset'
 import type { GlobeTheme } from './globeThemes'
 
 // Three.js loads on its own, so it never delays the page content
@@ -17,7 +18,7 @@ const Globe = ({ theme }: { theme: GlobeTheme }) => {
   } = theme
   const planetRef = useRef<HTMLDivElement>(null)
   const { RiveComponent } = useRive({
-    src: '/angper.riv',
+    src: asset('/angper.riv'),
     stateMachine: 'State Machine 1',
     autoplay: true,
     layout: new Layout({

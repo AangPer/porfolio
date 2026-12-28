@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { pageUrls } from '@/lib/pageUrls'
+import { useLocale } from '@/lib/useT'
 
 const site = process.env.SITE_URL ?? ''
 
@@ -11,9 +12,10 @@ export default function Seo({
   title: string
   description: string
 }) {
-  const { asPath, locale } = useRouter()
+  const { asPath } = useRouter()
+  const locale = useLocale()
   const urls = pageUrls(site, asPath)
-  const url = locale === 'es' ? urls.es : urls.en
+  const url = urls[locale]
   const fullTitle = `${title} | Angel Peralta`
 
   return (

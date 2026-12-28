@@ -1,15 +1,20 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { useT } from '@/lib/useT'
+import { localePath } from '@/lib/pageUrls'
+import { useLocale, useT } from '@/lib/useT'
 
 const languages = [
   { code: 'en', name: 'English' },
   { code: 'es', name: 'Español' }
-]
+] as const
 
-/** Next.js reads this cookie to open the home page in the chosen language */
+/** pages/_document.tsx reads it to open the home page in the chosen language */
 const remember = (code: string) => {
-  document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; samesite=lax`
+  try {
+    localStorage.setItem('language', code)
+  } catch {
+    // Storage can be blocked; the link still works
+  }
 }
 
 export default function LanguageSwitch({
@@ -19,7 +24,11 @@ export default function LanguageSwitch({
   color: string
   accent: string
 }) {
-  const { asPath, locale } = useRouter()
+  const { asPath, pathname } = useRouter()
+  // The error page has no version of its own in each language. The server never
+  // sees the hash, so it stays out of the link.
+  const page = pathname === '/404' ? '/' : asPath.split('#')[0]
+  const locale = useLocale()
   const t = useT()
 
   return (
@@ -31,9 +40,7 @@ export default function LanguageSwitch({
       {languages.map(({ code, name }) => (
         <li key={code}>
           <Link
-            // The server never sees the hash, so it stays out of the link
-            href={asPath.split('#')[0]}
-            locale={code}
+            href={localePath(code, page)}
             scroll={false}
             lang={code}
             hrefLang={code}

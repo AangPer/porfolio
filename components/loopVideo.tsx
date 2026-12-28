@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { asset } from '@/lib/asset'
 import { useT } from '@/lib/useT'
 
 interface LoopVideoProps {
@@ -54,8 +55,8 @@ export default function LoopVideo({
     <>
       <video
         ref={ref}
-        src={src}
-        poster={poster}
+        src={asset(src)}
+        poster={asset(poster)}
         aria-label={title}
         aria-hidden={title ? undefined : true}
         muted

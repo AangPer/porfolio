@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import type { GetStaticPaths, GetStaticProps } from 'next'
-import Link from 'next/link'
+import Link from '@/components/localeLink'
 import BackButton from '@/components/backButton'
 import ProjectMedia from '@/components/projectMedia'
 import ProjectStage from '@/components/projectStage'
@@ -9,10 +9,8 @@ import { nextProject, projects, type Project } from '@/data/projects'
 import { useT } from '@/lib/useT'
 import { setProjectAccent } from '@/lib/vortexSignal'
 
-export const getStaticPaths: GetStaticPaths = ({ locales = [] }) => ({
-  paths: locales.flatMap((locale) =>
-    projects.map(({ slug }) => ({ params: { slug }, locale }))
-  ),
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: projects.map(({ slug }) => ({ params: { slug } })),
   fallback: false
 })
 

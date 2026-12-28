@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import type { Media } from '@/data/projects'
+import { asset } from '@/lib/asset'
 import { useT } from '@/lib/useT'
 import LoopVideo from './loopVideo'
 
@@ -17,7 +18,7 @@ function Content({ item }: { item: Media }) {
     case 'image':
       return (
         <Image
-          src={item.src}
+          src={asset(item.src)}
           alt={t(item.alt)}
           width={item.width}
           height={item.height}
@@ -62,7 +63,7 @@ function Content({ item }: { item: Media }) {
           {item.items.map(({ src, alt }) => (
             <li key={src} className="w-[58%] shrink-0 snap-center md:w-[21%]">
               <Image
-                src={src}
+                src={asset(src)}
                 alt={t(alt)}
                 width={376}
                 height={814}

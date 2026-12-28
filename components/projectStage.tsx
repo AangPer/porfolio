@@ -7,6 +7,7 @@ import {
   useTransform
 } from 'framer-motion'
 import type { StageLayer } from '@/data/projects'
+import { asset } from '@/lib/asset'
 import LoopVideo from './loopVideo'
 
 const frames: Record<StageLayer['frame'], string> = {
@@ -66,9 +67,8 @@ export default function ProjectStage({ layers }: { layers: StageLayer[] }) {
             {poster ? (
               <LoopVideo src={src} poster={poster} />
             ) : (
-              // Already sized for the stage, so the optimizer has nothing to add
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={src} alt="" className="block w-full" />
+              <img src={asset(src)} alt="" className="block w-full" />
             )}
           </motion.div>
         ))}

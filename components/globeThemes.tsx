@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
+import { asset } from '@/lib/asset'
 import OrbArt from './svg/OrbArt'
 
 export type GlobeTheme = {
@@ -29,7 +30,7 @@ const glow = (rgb: string) =>
 const portrait = (
   <div className="relative size-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_35%,rgb(255_255_255/0.3),transparent_55%,rgb(0_0_0/0.22))]">
     <Image
-      src="/images/portrait.webp"
+      src={asset('/images/portrait.webp')}
       alt="Angel Peralta"
       fill
       sizes="468px"

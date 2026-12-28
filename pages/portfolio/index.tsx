@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import Link from 'next/link'
+import Link from '@/components/localeLink'
 import BackButton from '@/components/backButton'
 import ProjectStage from '@/components/projectStage'
 import Seo from '@/components/seo'

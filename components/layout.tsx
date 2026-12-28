@@ -1,16 +1,19 @@
 import { useEffect, type ReactNode } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { useT } from '@/lib/useT'
+import { localePath } from '@/lib/pageUrls'
+import { useLocale, useT } from '@/lib/useT'
 import Globe from './globe'
 import { getGlobeTheme } from './globeThemes'
 import LanguageSwitch from './languageSwitch'
+import Link from './localeLink'
 import Logo from './svg/Logo'
 
 const lockedPages = ['/', '/social']
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { pathname } = useRouter()
+  // Pages look the same in both languages
+  const pathname = localePath('en', useRouter().pathname)
+  const locale = useLocale()
   const t = useT()
   const theme = getGlobeTheme(pathname)
 
@@ -22,6 +25,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       document.body.style.overflow = 'auto'
     }
   }, [pathname])
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
 
   return (
     <main className="relative flex overflow-x-clip">
