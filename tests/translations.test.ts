@@ -48,6 +48,9 @@ test('every visible text has a Spanish version', () => {
 
 test('the Spanish file has no leftovers from removed texts', () => {
   const used = visibleTexts()
+  // Company names, job titles and tools may stay in English
+  for (const { company, role } of jobs) used.add(company).add(role)
+  for (const { items } of skills) used.add(items)
   assert.deepEqual(
     Object.keys(es).filter((text) => !used.has(text)),
     []

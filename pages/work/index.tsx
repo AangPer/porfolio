@@ -28,9 +28,11 @@ export default function Work() {
               >
                 <span className="absolute top-2 -left-3.5 size-6 rounded-md bg-violet-ap"></span>
                 <h2 className="text-3xl font-bold lg:text-4xl">
-                  {job.company}
+                  {t(job.company)}
                 </h2>
-                <p className="text-xl font-bold text-violet-ap">{job.role}</p>
+                <p className="text-xl font-bold text-violet-ap">
+                  {t(job.role)}
+                </p>
                 <p className="text-lg text-neutral-600">
                   {t(job.period)} · {t(job.place)}
                 </p>
@@ -48,7 +50,7 @@ export default function Work() {
             {skills.map(({ area, items }) => (
               <div key={area}>
                 <dt className="text-xl font-bold text-violet-ap">{t(area)}</dt>
-                <dd className="text-lg">{items}</dd>
+                <dd className="text-lg">{t(items)}</dd>
               </div>
             ))}
           </dl>

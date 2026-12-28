@@ -1,5 +1,15 @@
 export const jobs = [
   {
+    company: 'Personal projects',
+    role: 'Design and development with AI',
+    period: 'December 2026 – Present',
+    place: 'Independent',
+    highlights: [
+      'Designed and developed Typgestures, an Android keyboard in Kotlin with gesture typing, iterating on the design in Claude Design.',
+      'Finished and published this portfolio with Claude Code: a Three.js vortex, two languages and automated tests.'
+    ]
+  },
+  {
     company: 'Besta',
     role: 'UI/UX Engineer',
     period: 'May 2025 – Present',
@@ -42,6 +52,11 @@ export const skills = [
   {
     area: 'UI/UX design',
     items: 'Figma, Adobe XD, design systems, wireframes, prototyping'
+  },
+  {
+    area: 'AI-assisted development',
+    items:
+      'Claude Code, Claude Design, AI-assisted prototyping, review and testing of generated code'
   },
   { area: 'Animation & 3D', items: 'After Effects, Rive, Lottie, Blender' },
   { area: 'Methodologies', items: 'Scrum, TDD, Spec-Driven Development' }

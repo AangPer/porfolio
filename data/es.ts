@@ -36,6 +36,14 @@ export const es: Record<string, string> = {
   Skills: 'Habilidades',
   Education: 'Formación',
   Remote: 'Remoto',
+  'Personal projects': 'Proyectos propios',
+  'Design and development with AI': 'Diseño y desarrollo con IA',
+  'December 2026 – Present': 'Diciembre de 2026 – Actualidad',
+  Independent: 'Independiente',
+  'Designed and developed Typgestures, an Android keyboard in Kotlin with gesture typing, iterating on the design in Claude Design.':
+    'Diseñé y desarrollé Typgestures, un teclado para Android en Kotlin con escritura por gestos, iterando el diseño en Claude Design.',
+  'Finished and published this portfolio with Claude Code: a Three.js vortex, two languages and automated tests.':
+    'Terminé y publiqué este portafolio con Claude Code: vortex en Three.js, dos idiomas y pruebas automáticas.',
   'May 2025 – Present': 'Mayo de 2025 – Actualidad',
   'January 2018 – April 2025': 'Enero de 2018 – Abril de 2025',
   'Redesigned the corporate website in Next.js, with faster load times through dynamic component loading and better on-page SEO.':
@@ -64,6 +72,9 @@ export const es: Record<string, string> = {
   Mobile: 'Móvil',
   'Tools & backend': 'Herramientas y backend',
   'UI/UX design': 'Diseño UI/UX',
+  'AI-assisted development': 'Desarrollo con IA',
+  'Claude Code, Claude Design, AI-assisted prototyping, review and testing of generated code':
+    'Claude Code, Claude Design, prototipado asistido, revisión y pruebas de código generado',
   'Animation & 3D': 'Animación y 3D',
   Methodologies: 'Metodologías',
   'Bachelor’s Degree in Systems Engineering': 'Ingeniería en Sistemas',
