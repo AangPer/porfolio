@@ -1,35 +1,125 @@
-@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tailwindcss-animated';
 
+@theme {
+  --color-black: #0c0c0c;
+  --color-green-ap: #40f290;
+  --color-blue-ap: #4a75e2;
+  --color-violet-ap: #7c3aed;
+  --color-amber-ap: #fbb01a;
+  --color-coral-ap: #ff5c7a;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+@theme inline {
+  --font-titillium: var(--font-titillium-web), sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+/* A phone on its side: too short for the stacked layout, too narrow for desktop */
+@custom-variant flat {
+  @media (width < 64rem) and (orientation: landscape) and (height < 31.25rem) {
+    @slot;
+  }
+}
+
+/* Phones and tablets with room to put one thing under another */
+@custom-variant stacked {
+  @media (width < 64rem) and (orientation: portrait),
+    (width < 64rem) and (height >= 31.25rem) {
+    @slot;
+  }
+}
+
+/* Diameter of the planet, shared by the home, social and globe layouts */
+@utility size-planet {
+  --planet: min(468px, 76vw, 50svh);
+  /* Leaves room for the content beside it */
+  @media (width >= 64rem) {
+    --planet: min(468px, 38vw, 50svh);
+  }
+  width: var(--planet);
+  height: var(--planet);
+}
+
+@utility text-balance {
+  text-wrap: balance;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  :root {
+    --foreground-rgb: 0, 0, 0;
+    --background-start-rgb: 214, 219, 220;
+    --background-end-rgb: 255, 255, 255;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --foreground-rgb: 255, 255, 255;
+      --background-start-rgb: 0, 0, 0;
+      --background-end-rgb: 0, 0, 0;
+    }
+  }
+
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(var(--background-end-rgb))
+      )
+      rgb(var(--background-start-rgb));
+  }
+}
+
+@layer base {
+  ::selection {
+    background: var(--project-accent, var(--color-green-ap));
+    color: var(--color-black);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--project-accent, var(--color-blue-ap));
+    outline-offset: 4px;
+  }
+}
+
+/* Entrances keep their fade but lose the movement */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-left,
+  .animate-fade-right {
+    animation-name: fade-only;
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
   }
 }
