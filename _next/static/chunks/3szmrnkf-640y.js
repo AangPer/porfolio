@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,22272,a=>{"use strict";let b={accent:null,burst:0};a.s(["O",0,function(a){b.accent=a,a?(document.documentElement.style.setProperty("--project-accent",a),b.burst=1):document.documentElement.style.removeProperty("--project-accent")},"u",0,b])}]);
