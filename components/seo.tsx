@@ -35,7 +35,7 @@ export default function Seo({
       />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={`${site}/images/share.jpg`} />
+      <meta property="og:image" content={`${site}/images/share-logo.jpg`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Angel Peralta, UI/UX Engineer" />

@@ -147,6 +147,53 @@ export const es: Record<string, string> = {
   'Voice assistant section': 'Sección de asistentes de voz',
   'Urgegas voice assistant section': 'Sección de asistentes de voz de Urgegas',
 
+  // Typgestures
+  'Android keyboard': 'Teclado para Android',
+  'Keyboard with round keys that replaces the space bar and delete key with gestures.':
+    'Teclado de teclas redondas que cambia la barra espaciadora y la tecla de borrar por gestos.',
+  'Designed in Claude Design and built in Kotlin, with suggestions, autocorrect, voice dictation and GIFs.':
+    'Diseñado en Claude Design y hecho en Kotlin, con sugerencias, autocorrector, dictado por voz y GIF.',
+  'Three layouts, seven key shapes and themes that can follow the colors of the wallpaper.':
+    'Tres disposiciones, siete formas de tecla y temas que pueden tomar los colores del fondo de pantalla.',
+  'Tutorial with 13 exercises, where a hand drawn in real time shows each gesture.':
+    'Tutorial con 13 ejercicios, donde una mano dibujada en tiempo real enseña cada gesto.',
+  'Christmas mode': 'Modo Navidad',
+  'Snow piles up behind the letters and jumps where you type':
+    'La nieve se junta detrás de las letras y salta donde escribes',
+  Arc: 'Arco',
+  'Curved rows that follow the reach of the thumb':
+    'Filas en curva que siguen el alcance del pulgar',
+  'Glide typing': 'Escritura con trazo',
+  'Slide from letter to letter and lift to write the word':
+    'Desliza de letra en letra y suelta para escribir la palabra',
+  'Aura effect': 'Efecto Aura',
+  'Keys made of light that glow when touched':
+    'Teclas de luz que brillan al tocarlas',
+  Tutorial: 'Tutorial',
+  'The hand shows the gesture and you repeat it below':
+    'La mano enseña el gesto y tú lo repites abajo',
+  Compact: 'Compacta',
+  'Four rows, with gestures for everything else':
+    'Cuatro filas, y lo demás con gestos',
+  Full: 'Completa',
+  'Five rows, with a space key': 'Cinco filas, con tecla de espacio',
+  Cookies: 'Galletas',
+  'Scalloped keys, in the Sunset theme':
+    'Teclas onduladas, en el tema Atardecer',
+  Diamonds: 'Rombos',
+  'Pointed keys, in the Lavender theme': 'Teclas en punta, en el tema Lavanda',
+  Bricks: 'Ladrillos',
+  'Square keys on pure black, for AMOLED screens':
+    'Teclas cuadradas sobre negro puro, para pantallas AMOLED',
+  Split: 'Dividido',
+  'Half for each thumb, for wide screens':
+    'Una mitad para cada pulgar, para pantallas anchas',
+  Floating: 'Flotante',
+  'A window you can move and resize':
+    'Una ventana que mueves y cambias de tamaño',
+  'One-handed': 'Una mano',
+  'Smaller and closer to one side': 'Más chico y pegado a un lado',
+
   // Watch Faces
   'Interactive concept': 'Concepto interactivo',
   'Collection of 16 animated watch faces, each one with its own way of drawing the time.':
@@ -182,6 +229,27 @@ export const es: Record<string, string> = {
   'Giant hand': 'Manecilla',
   'A huge hand goes around while the time stays upright':
     'Una manecilla gigante da la vuelta y la hora sigue derecha',
+  Mesh: 'Malla',
+  'Beating threads that fill with color as the seconds pass':
+    'Hilos que laten y se llenan de color con los segundos',
+  Rings: 'Aros',
+  'A chain of rings that fills one by one':
+    'Una cadena de aros que se llena uno por uno',
+  Circles: 'Círculos',
+  'Overlapping circles that get painted through the minute':
+    'Círculos encimados que se pintan a lo largo del minuto',
+  Shadow: 'Sombra',
+  'The seconds are a sun that moves the shadow of the digits':
+    'El segundero es un sol que mueve la sombra de las cifras',
+  'Fogged glass': 'Vaho',
+  'The time written with a finger on a wet window':
+    'La hora escrita con el dedo en un vidrio empañado',
+  Sticks: 'Palitos',
+  'Loose sticks make way for the ones that form the time':
+    'Los palitos sueltos les abren paso a los que forman la hora',
+  Pieces: 'Piezas',
+  'Cut-up digits turn until they fit together':
+    'Cifras cortadas en pedazos que giran hasta encajar',
 
   // SprayCare
   'Product website & Kickstarter': 'Sitio de producto y Kickstarter',

@@ -12,6 +12,18 @@ const spans = {
   narrow: 'md:col-span-2'
 }
 
+function NameAndText({ name, text }: { name: string; text: string }) {
+  const t = useT()
+  return (
+    <>
+      <h2 className="mt-3 text-xl font-bold md:text-2xl">{t(name)}</h2>
+      <p className="text-base text-pretty text-neutral-400 md:text-lg">
+        {t(text)}
+      </p>
+    </>
+  )
+}
+
 function Content({ item }: { item: Media }) {
   const t = useT()
   switch (item.type) {
@@ -76,12 +88,9 @@ function Content({ item }: { item: Media }) {
       )
     case 'watches':
       return (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 p-4 md:grid-cols-3 md:gap-x-10 md:gap-y-12 md:p-10">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 p-4 md:grid-cols-4 md:gap-x-8 md:gap-y-12 md:p-10">
           {item.items.map(({ src, poster, name, text }) => (
-            <li
-              key={src}
-              className="max-md:last:odd:col-span-2 max-md:last:odd:mx-auto max-md:last:odd:w-1/2"
-            >
+            <li key={src}>
               {/* The button sits in the corner, outside the round face */}
               <div className="relative [&>button]:right-0 [&>button]:bottom-0">
                 <LoopVideo
@@ -92,10 +101,52 @@ function Content({ item }: { item: Media }) {
                   className="aspect-square rounded-full bg-neutral-950 ring-2 ring-white/20"
                 />
               </div>
-              <h2 className="mt-3 text-xl font-bold md:text-2xl">{t(name)}</h2>
-              <p className="text-base text-pretty text-neutral-400 md:text-lg">
-                {t(text)}
-              </p>
+              <NameAndText name={name} text={text} />
+            </li>
+          ))}
+        </ul>
+      )
+    case 'clips':
+      return (
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 bg-(--project-accent)/10 p-4 md:grid-cols-3 md:gap-x-8 md:gap-y-12 md:p-10 lg:grid-cols-5 lg:gap-x-6">
+          {item.items.map(({ src, poster, name, text }) => (
+            <li
+              key={src}
+              className="max-md:last:odd:col-span-2 max-md:last:odd:mx-auto max-md:last:odd:w-1/2"
+            >
+              {/* The button goes up, away from the keyboard */}
+              <div className="relative [&>button]:top-3 [&>button]:bottom-auto">
+                <LoopVideo
+                  src={src}
+                  poster={poster}
+                  title={t(name)}
+                  pausable
+                  className="aspect-9/20 rounded-[11%/5%] border-4 border-neutral-950 bg-neutral-950 object-cover ring-1 ring-white/30"
+                />
+              </div>
+              <NameAndText name={name} text={text} />
+            </li>
+          ))}
+        </ul>
+      )
+    case 'keyboards':
+      return (
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 p-4 md:grid-cols-3 md:gap-x-8 md:gap-y-12 md:p-10">
+          {item.items.map(({ src, name, text }) => (
+            <li
+              key={src}
+              className="max-md:last:odd:col-span-2 max-md:last:odd:mx-auto max-md:last:odd:w-1/2"
+            >
+              {/* The name below already says what it is */}
+              <Image
+                src={asset(src)}
+                alt=""
+                width={800}
+                height={800}
+                sizes="(min-width: 768px) 340px, 50vw"
+                className="h-auto w-full rounded-xl ring-1 ring-white/20 md:rounded-2xl"
+              />
+              <NameAndText name={name} text={text} />
             </li>
           ))}
         </ul>

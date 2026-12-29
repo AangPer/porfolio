@@ -32,9 +32,10 @@ export type Media = { span?: Span; caption?: string } & (
   | { type: 'vimeo'; id: string; hash?: string; title: string; ratio: string }
   | { type: 'phones'; items: { src: string; alt: string }[] }
   | {
-      type: 'watches'
+      type: 'watches' | 'clips'
       items: { src: string; poster: string; name: string; text: string }[]
     }
+  | { type: 'keyboards'; items: { src: string; name: string; text: string }[] }
 )
 
 export interface Project {
@@ -227,6 +228,121 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: 'typgestures',
+    name: 'Typgestures',
+    kind: 'Android keyboard',
+    summary:
+      'Keyboard with round keys that replaces the space bar and delete key with gestures.',
+    details: [
+      'Designed in Claude Design and built in Kotlin, with suggestions, autocorrect, voice dictation and GIFs.',
+      'Three layouts, seven key shapes and themes that can follow the colors of the wallpaper.',
+      'Tutorial with 13 exercises, where a hand drawn in real time shows each gesture.'
+    ],
+    accent: '#7FD6C2',
+    stage: [
+      {
+        ...video('typgestures-arc'),
+        frame: 'phone',
+        className: 'top-[9%] left-[4%] w-[27%]',
+        depth: 0
+      },
+      {
+        ...video('typgestures-glide'),
+        frame: 'phone',
+        className: 'top-[9%] right-[4%] w-[27%]',
+        depth: 50
+      },
+      {
+        ...video('typgestures-christmas'),
+        frame: 'phone',
+        className: 'top-0 left-[35%] w-[30%]',
+        depth: 120
+      }
+    ],
+    media: [
+      {
+        type: 'clips',
+        items: [
+          {
+            ...video('typgestures-christmas'),
+            name: 'Christmas mode',
+            text: 'Snow piles up behind the letters and jumps where you type'
+          },
+          {
+            ...video('typgestures-arc'),
+            name: 'Arc',
+            text: 'Curved rows that follow the reach of the thumb'
+          },
+          {
+            ...video('typgestures-glide'),
+            name: 'Glide typing',
+            text: 'Slide from letter to letter and lift to write the word'
+          },
+          {
+            ...video('typgestures-aura'),
+            name: 'Aura effect',
+            text: 'Keys made of light that glow when touched'
+          },
+          {
+            ...video('typgestures-tutorial'),
+            name: 'Tutorial',
+            text: 'The hand shows the gesture and you repeat it below'
+          }
+        ]
+      },
+      {
+        type: 'keyboards',
+        items: [
+          {
+            src: image('typgestures-compact'),
+            name: 'Compact',
+            text: 'Four rows, with gestures for everything else'
+          },
+          {
+            src: image('typgestures-full'),
+            name: 'Full',
+            text: 'Five rows, with a space key'
+          },
+          {
+            src: image('typgestures-arc'),
+            name: 'Arc',
+            text: 'Curved rows that follow the reach of the thumb'
+          },
+          {
+            src: image('typgestures-cookie'),
+            name: 'Cookies',
+            text: 'Scalloped keys, in the Sunset theme'
+          },
+          {
+            src: image('typgestures-diamond'),
+            name: 'Diamonds',
+            text: 'Pointed keys, in the Lavender theme'
+          },
+          {
+            src: image('typgestures-brick'),
+            name: 'Bricks',
+            text: 'Square keys on pure black, for AMOLED screens'
+          },
+          {
+            src: image('typgestures-split'),
+            name: 'Split',
+            text: 'Half for each thumb, for wide screens'
+          },
+          {
+            src: image('typgestures-floating'),
+            name: 'Floating',
+            text: 'A window you can move and resize'
+          },
+          {
+            src: image('typgestures-onehand'),
+            name: 'One-handed',
+            text: 'Smaller and closer to one side'
+          }
+        ]
+      }
+    ]
+  },
+  {
     slug: 'watch-faces',
     name: 'Watch Faces',
     kind: 'Interactive concept',
@@ -305,6 +421,41 @@ export const projects: Project[] = [
             ...video('watch-hand'),
             name: 'Giant hand',
             text: 'A huge hand goes around while the time stays upright'
+          },
+          {
+            ...video('watch-mesh'),
+            name: 'Mesh',
+            text: 'Beating threads that fill with color as the seconds pass'
+          },
+          {
+            ...video('watch-rings'),
+            name: 'Rings',
+            text: 'A chain of rings that fills one by one'
+          },
+          {
+            ...video('watch-circles'),
+            name: 'Circles',
+            text: 'Overlapping circles that get painted through the minute'
+          },
+          {
+            ...video('watch-shadow'),
+            name: 'Shadow',
+            text: 'The seconds are a sun that moves the shadow of the digits'
+          },
+          {
+            ...video('watch-fog'),
+            name: 'Fogged glass',
+            text: 'The time written with a finger on a wet window'
+          },
+          {
+            ...video('watch-sticks'),
+            name: 'Sticks',
+            text: 'Loose sticks make way for the ones that form the time'
+          },
+          {
+            ...video('watch-pieces'),
+            name: 'Pieces',
+            text: 'Cut-up digits turn until they fit together'
           }
         ]
       }

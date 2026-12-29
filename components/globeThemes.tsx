@@ -19,6 +19,8 @@ export type GlobeTheme = {
   circleShadow: string
   circleBorder: string
   circleContent?: ReactNode
+  /** CSS filter for the animated logo, whose own planet is green */
+  logoFilter?: string
   logoColor: string
   textLogoColor: string
 }
@@ -56,7 +58,7 @@ const about: GlobeTheme = {
   position:
     'stacked:-translate-y-[24svh] stacked:translate-x-[calc(50cqw-50%)] stacked:scale-70',
   scale: 'scale-[14]',
-  // Portraits use a flatter view so the orbits don't cross the face
+  // The portrait uses a flatter view so the orbits don't cross the face
   vortex: { base: '#0C0C0C', accent: '#4A75E2', tilt: 26, opacity: 0.7 },
   circleBackground: 'bg-blue-ap',
   circleShadow: 'none',
@@ -112,7 +114,7 @@ const social: GlobeTheme = {
   vortex: { base: '#FFFFFF', accent: '#FF5C7A', tilt: 26, opacity: 0.9 },
   circleBackground: 'bg-coral-ap',
   circleShadow: glow('255, 92, 122'),
-  circleContent: portrait,
+  logoFilter: 'url(#coral-logo)',
   logoColor: '#FF5C7A'
 }
 

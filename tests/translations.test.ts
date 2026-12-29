@@ -24,10 +24,10 @@ function visibleTexts() {
     ...project.details,
     ...project.media.flatMap((item) => [
       item.caption,
-      ...(item.type === 'watches'
-        ? item.items.flatMap(({ name, text }) => [name, text])
-        : item.type === 'phones'
-          ? item.items.map(({ alt }) => alt)
+      ...(item.type === 'phones'
+        ? item.items.map(({ alt }) => alt)
+        : 'items' in item
+          ? item.items.flatMap(({ name, text }) => [name, text])
           : [item.type === 'image' ? item.alt : item.title])
     ])
   ])
